@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181615-1C39-m-divides-n-d-e-for-proper-factorizations-n-de-2m-4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge1$, $d\\ge2$, $e\\ge2$, $n=de$ and $n\\ge 2m+4$. Then $d!\\,e!$ divides $n!$ and $m!$ divides the integer $n!/(d!\\,e!)$.",
+          "title": "m! divides n!/(d!e!) for proper factorizations n=de ≥ 2m+4",
+          "value": "It kills every proper-divisor term of the weighted divisor sum modulo $m$, which is what produces the tail identity.\n\nThe proof uses $(d-2)(e-2)\\ge0$ to bound the sizes of $d$ and $e$ against $n$ and the integrality of multinomial coefficients, which shows enough of the factorial $n!$ remains after dividing by $d!e!$ to contain $m!$."
+        },
+        "zh": {
+          "statement": "设 $m\\ge1$,$d\\ge2$,$e\\ge2$,$n=de$ 且 $n\\ge 2m+4$。则 $d!\\,e!$ 整除 $n!$,且 $m!$ 整除整数 $n!/(d!\\,e!)$。",
+          "title": "对真分解 n=de ≥ 2m+4,m! 整除 n!/(d!e!)",
+          "value": "它使加权因子和中每个真因子项模 $m$ 为零,从而得到尾部恒等式。\n\n证明利用 $(d-2)(e-2)\\ge0$ 来比较 $d,e$ 与 $n$ 的大小,并利用多项式系数的整性,说明 $n!$ 除以 $d!e!$ 后仍保留足够多的因子以包含 $m!$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 2953..3027 sha256 ca80c793401687933df5b355ac0b03542ed4a3f335ece298488981fccf8859d0",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23971255\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23971256\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 22151, \"sha256\": \"3b206e834c167c826229de1ae14676b17396a41feef79a7ff8580c36401e6743\", \"url\": \"/api/v1/collected-papers/bala-a258899-totient-period/files/source?version=2\"}, \"work\": \"bala-a258899-totient-period\"}",
+        "revision": "65069a568742f891094f1ff26bc61aa73212d537",
+        "sha256": "11e2bbcf9f8d944269cbc7960ce8c9267afa634138b0a6b8eb100fb78708ab8d"
+      },
+      "state": "preparing",
+      "target_digest": "e68a0114063010d6402b02a459c930fdb4bcfaa0ee7404ac46f0c0e8115317b5"
+    }
+  }
 }
