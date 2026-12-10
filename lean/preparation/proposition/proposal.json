@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge1$, $d\\ge2$, $e\\ge2$, $n=de$ and $n\\ge 2m+4$. Then $d!\\,e!$ divides $n!$ and $m!$ divides the integer $n!/(d!\\,e!)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Lemma (lem:factorial): if m ≥ 1, d,e ≥ 2, n = de and n ≥ 2m+4, then m! ∣ n!/(d!e!).\n-- The first conjunct records that n!/(d!e!) is an integer, so the ℕ quotient is exact.\ndef wishpool_target_prop : Prop :=\n  ∀ m d e n : ℕ, 1 ≤ m → 2 ≤ d → 2 ≤ e → n = d * e → 2 * m + 4 ≤ n →\n    d.factorial * e.factorial ∣ n.factorial ∧\n    m.factorial ∣ n.factorial / (d.factorial * e.factorial)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-65069a568742f891094f1ff26bc61aa73212d537",
+  "reading": {
+    "en": {
+      "contribution": "The proof uses $(d-2)(e-2)\\ge0$ to bound the sizes of $d$ and $e$ against $n$ and the integrality of multinomial coefficients, which shows enough of the factorial $n!$ remains after dividing by $d!e!$ to contain $m!$.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang.",
+      "motivation": "It kills every proper-divisor term of the weighted divisor sum modulo $m$, which is what produces the tail identity.",
+      "statement": "Let $m\\ge1$, $d\\ge2$, $e\\ge2$, $n=de$ and $n\\ge 2m+4$. Then $d!\\,e!$ divides $n!$ and $m!$ divides the integer $n!/(d!\\,e!)$.",
+      "title": "m! divides n!/(d!e!) for proper factorizations n=de ≥ 2m+4"
+    },
+    "zh": {
+      "contribution": "证明利用 $(d-2)(e-2)\\ge0$ 来比较 $d,e$ 与 $n$ 的大小,并利用多项式系数的整性,说明 $n!$ 除以 $d!e!$ 后仍保留足够多的因子以包含 $m!$。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。",
+      "motivation": "它使加权因子和中每个真因子项模 $m$ 为零,从而得到尾部恒等式。",
+      "statement": "设 $m\\ge1$,$d\\ge2$,$e\\ge2$,$n=de$ 且 $n\\ge 2m+4$。则 $d!\\,e!$ 整除 $n!$,且 $m!$ 整除整数 $n!/(d!\\,e!)$。",
+      "title": "对真分解 n=de ≥ 2m+4,m! 整除 n!/(d!e!)"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181615-1C39-m-divides-n-d-e-for-proper-factorizations-n-de-2m-4",
+  "review_scope": {
+    "boundary_cases": "Equality $n=2m+4$ included; $d=e=2$ possible only when $n=4<2m+4$, so smallest case is e.g. $d=2,e=3,n=6,m=1$.",
+    "correspondence": {
+      "conclusion": "$n!/(d!e!)$ is an integer divisible by $m!$.",
+      "correspondence": "The hypotheses 1 ≤ m, 2 ≤ d, 2 ≤ e, n = d*e, 2m+4 ≤ n are exactly those of lem:factorial. The extra conjunct d!·e! ∣ n! makes the ℕ quotient exact, so `m.factorial ∣ n.factorial / (d.factorial * e.factorial)` is the source's divisibility of the integer n!/(d!e!). The added conjunct is true and follows from the source's own multinomial argument, so the statement is not strengthened beyond what the paper proves.",
+      "definitions": "Only factorials and divisibility (standard Mathlib).",
+      "hypotheses": "$m\\ge1$, $d\\ge2$, $e\\ge2$, $n=de$, $n\\ge2m+4$.",
+      "reviewer": "site-review-7qEsG3cFOIoeRHGqUytcD8kPtdEMvxEz1mgRIDvt8M0",
+      "scope": "Original curated target direct-00d67f2fb2230d14a8c0feaf / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $m\\ge1$, $d\\ge2$, $e\\ge2$, $n=de$ and $n\\ge 2m+4$. Then $d!\\,e!$ divides $n!$ and $m!$ divides the integer $n!/(d!\\,e!)$."
+    },
+    "dependencies": "$(d-2)(e-2)\\ge0$ and integrality of multinomial coefficients.",
+    "domains": "$m,d,e,n\\in\\mathbb N$.",
+    "nonvacuity": "$m=1,d=2,e=3,n=6$ satisfies all hypotheses; $m=3,d=2,e=5,n=10$ as well.",
+    "preparer": "site-publication-65069a568742f891094f1ff26bc61aa73212d537",
+    "reviewer": "site-review-7qEsG3cFOIoeRHGqUytcD8kPtdEMvxEz1mgRIDvt8M0",
+    "source_sha256": "11e2bbcf9f8d944269cbc7960ce8c9267afa634138b0a6b8eb100fb78708ab8d",
+    "target_digest": "e68a0114063010d6402b02a459c930fdb4bcfaa0ee7404ac46f0c0e8115317b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 2953..3027 sha256 ca80c793401687933df5b355ac0b03542ed4a3f335ece298488981fccf8859d0",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23971255\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23971256\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 22151, \"sha256\": \"3b206e834c167c826229de1ae14676b17396a41feef79a7ff8580c36401e6743\", \"url\": \"/api/v1/collected-papers/bala-a258899-totient-period/files/source?version=2\"}, \"work\": \"bala-a258899-totient-period\"}",
+    "revision": "65069a568742f891094f1ff26bc61aa73212d537",
+    "sha256": "11e2bbcf9f8d944269cbc7960ce8c9267afa634138b0a6b8eb100fb78708ab8d"
+  },
+  "source_digest": "11e2bbcf9f8d944269cbc7960ce8c9267afa634138b0a6b8eb100fb78708ab8d",
+  "sources": {
+    "README.md": {
+      "sha256": "11e2bbcf9f8d944269cbc7960ce8c9267afa634138b0a6b8eb100fb78708ab8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Lemma (lem:factorial): if m ≥ 1, d,e ≥ 2, n = de and n ≥ 2m+4, then m! ∣ n!/(d!e!).\n-- The first conjunct records that n!/(d!e!) is an integer, so the ℕ quotient is exact.\ndef wishpool_target_prop : Prop :=\n  ∀ m d e n : ℕ, 1 ≤ m → 2 ≤ d → 2 ≤ e → n = d * e → 2 * m + 4 ≤ n →\n    d.factorial * e.factorial ∣ n.factorial ∧\n    m.factorial ∣ n.factorial / (d.factorial * e.factorial)\n",
+    "state": "preparing",
+    "target_digest": "e68a0114063010d6402b02a459c930fdb4bcfaa0ee7404ac46f0c0e8115317b5"
+  },
+  "target_id": "proposition"
+}
